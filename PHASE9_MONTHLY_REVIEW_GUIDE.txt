@@ -1,0 +1,41 @@
+SIMPRO_DESIGN — MONTHLY PERFORMANCE REVIEW
+
+1. Reporting month: ______________________________
+2. Website sessions and main traffic sources: ______________________________
+3. Qualified enquiries received: __________
+4. Quotations issued: __________
+5. Quotations accepted: __________
+6. New customers acquired: __________
+7. Completed projects: __________
+8. Revenue collected (NGN): __________
+9. Marketing spend (NGN): __________
+10. New customers attributed to paid marketing: __________
+11. Selar outbound clicks: __________
+12. Confirmed Selar purchases: __________
+13. Selar revenue (NGN): __________
+14. Repeat customers: __________
+15. Referral customers: __________
+16. Search impressions / clicks: __________ / __________
+
+CALCULATIONS
+- Qualified enquiry rate = qualified enquiries / relevant sessions x 100
+- Enquiry-to-customer conversion = new customers / qualified enquiries x 100
+- Quote acceptance rate = accepted quotations / quotations issued x 100
+- Average project value = service revenue / completed projects
+- CAC = attributable acquisition spend / new customers from paid marketing
+- Product click-through rate = Selar outbound clicks / product-page sessions x 100
+- Product purchase conversion = confirmed Selar purchases / product-page sessions x 100
+- Search CTR = search clicks / search impressions x 100
+
+Do not calculate a rate when its denominator is zero or unavailable. Mark missing data as N/A, not zero. Keep service revenue and Selar revenue separate. Record collected revenue, not merely quotations or unpaid invoices.
+
+WHAT WORKED?
+____________________________________________________________
+
+WHAT DID NOT WORK?
+____________________________________________________________
+
+ONE PRIORITY ACTION FOR NEXT MONTH
+____________________________________________________________
+
+Owner: ____________________  Review date: ____________________

@@ -1,0 +1,21 @@
+SIMPRO_DESIGN — PHASE 8 STATIC QA REPORT
+
+Checks performed:
+- 9 HTML documents present (8 main pages plus 404).
+- HTML document declarations and page titles present.
+- Local page links checked.
+- JavaScript syntax checked with Node.js.
+- CSS brace balance checked.
+- Five service options present in the enquiry form.
+- Enquiry form disclosure checked: no server submission/storage is claimed.
+- Cloudflare Pages _headers and custom 404 file present.
+
+Limitations:
+- No real browser automation or rendered viewport test was run here.
+- No live contact submission test is possible; the form is intentionally local-only.
+- WhatsApp/email remain unconfigured until verified details are added.
+- Selar URL remains provisional until verified.
+- No production domain, DNS, HTTPS, Cloudflare deployment or Search Console property has been verified.
+- Legal notices remain draft frameworks requiring completion and review.
+
+Result: static checks passed. Production launch is not yet certified.

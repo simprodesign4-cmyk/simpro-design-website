@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Add a Sitemap directive after the website has a confirmed public domain
+# and a valid sitemap.xml has been generated for that domain.

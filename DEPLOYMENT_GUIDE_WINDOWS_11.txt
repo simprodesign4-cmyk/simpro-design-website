@@ -1,0 +1,130 @@
+SIMPRO_DESIGN — FINAL DEPLOYMENT GUIDE (WINDOWS 11)
+===================================================
+
+WHAT THIS PACKAGE IS
+--------------------
+Complete static website source. Files are at the ZIP root: index.html,
+assets/, _headers and 404.html. No framework, package installation or build
+step is required. Keep the folder structure unchanged.
+
+IMPORTANT BEFORE PRODUCTION
+---------------------------
+The supplied archive currently contains:
+- Blank WhatsApp and email values in assets/js/config.js.
+- An SD text placeholder instead of the approved logo.
+- A provisional Selar URL that must be checked against the live listing.
+- No approved portfolio samples.
+- Privacy Policy and Terms draft frameworks requiring completion/review.
+
+These do not prevent a temporary preview deployment. Do not advertise the site
+as fully operational until the relevant items are resolved. The enquiry form
+does not send or store submissions; it prepares a message in the visitor's browser.
+
+PART A — EXTRACT AND OPEN
+-------------------------
+1. Download SIMPRO_DESIGN_FINAL_DEPLOYMENT_PACKAGE.zip.
+2. Create a working folder, e.g. Documents\SIMPRO_DESIGN_WEBSITE.
+3. Extract the ZIP contents INTO that folder. Do not create an extra nested
+   folder. index.html must be directly inside the working folder.
+4. Open VS Code > File > Open Folder and select the folder containing index.html.
+5. Confirm index.html, about.html, services.html, assets/, _headers and 404.html
+   are visible at the same top level.
+6. Test locally: right-click index.html > Open with Live Server.
+
+PART B — CREATE THE GITHUB REPOSITORY
+-------------------------------------
+1. Sign in to GitHub and create a NEW EMPTY repository named
+   SIMPRO_DESIGN_WEBSITE. Do not add a README, .gitignore or licence on GitHub.
+2. In VS Code choose Terminal > New Terminal. Confirm terminal is in the folder
+   containing index.html. If not, reopen that folder in VS Code.
+3. Run these commands one at a time, replacing YOUR-GITHUB-USERNAME:
+
+   git init
+   git add .
+   git commit -m "Prepare SIMPRO_DESIGN website for deployment"
+   git branch -M main
+   git remote add origin https://github.com/YOUR-GITHUB-USERNAME/SIMPRO_DESIGN_WEBSITE.git
+   git push -u origin main
+
+4. If Git asks for your identity, configure your Git name and email using the
+   values associated with your GitHub account, then repeat the commit.
+5. Complete GitHub authentication in the browser if requested. Never share
+   passwords, personal access tokens or recovery codes in chat.
+6. Refresh GitHub. index.html should be visible at repository root, not nested.
+
+If `git remote add origin` says origin already exists, run:
+   git remote set-url origin https://github.com/YOUR-GITHUB-USERNAME/SIMPRO_DESIGN_WEBSITE.git
+Then run `git push -u origin main`.
+
+PART C — DEPLOY WITH CLOUDFLARE PAGES
+-------------------------------------
+1. Sign in to Cloudflare and open Workers & Pages.
+2. Choose Create application / Pages, then Import an existing Git repository.
+3. Authorize GitHub if prompted and select SIMPRO_DESIGN_WEBSITE.
+4. Use these settings for this plain static HTML website:
+
+   Project name: simpro-design (or another available name)
+   Production branch: main
+   Framework preset: None
+   Root directory: leave blank (repository root)
+   Build command: leave blank
+   Build output directory: .
+
+5. Select Save and Deploy. Wait until Cloudflare reports a successful deployment.
+6. Open the generated https://PROJECT-NAME.pages.dev address.
+7. Test pages and links on desktop and mobile. Confirm the root loads index.html
+   and a nonexistent URL displays the custom 404 page.
+
+PART D — CONNECT YOUR CUSTOM DOMAIN
+-----------------------------------
+1. Open Workers & Pages > your Pages project > Custom domains.
+2. Choose Set up a custom domain and enter the exact domain you own.
+3. Follow the DNS instructions shown in Cloudflare. For an apex domain
+   (example.com), Cloudflare requires the domain to be added as a zone and its
+   nameservers configured to Cloudflare. For a subdomain, follow the CNAME
+   instructions displayed in your account.
+4. Do not guess DNS targets. Use the exact records shown in the dashboard.
+   Do not delete existing mail-related DNS records. Wait for domain verification
+   and HTTPS activation.
+5. Test the custom domain and pages.dev address.
+
+PART E — UPDATE THE WEBSITE LATER
+---------------------------------
+1. Edit files in the same working folder using VS Code.
+2. Test locally, then run:
+
+   git add .
+   git commit -m "Describe the website update"
+   git push
+
+3. Cloudflare Pages automatically deploys the new commit. Check deployment
+   status and revisit the live site.
+
+FINAL LIVE-SITE CHECKLIST
+-------------------------
+[ ] All pages, navigation, footer links and 404 page work.
+[ ] Mobile menu and responsive layouts work.
+[ ] Approved logo replaces the SD placeholder.
+[ ] Verified WhatsApp and business email are configured and tested.
+[ ] Selar URL opens the correct active product listing.
+[ ] Genuine portfolio samples are approved for public display.
+[ ] Contact form wording accurately states it does not submit/store data.
+[ ] Privacy and Terms reflect actual practices and have been reviewed.
+[ ] Domain resolves and HTTPS is active.
+[ ] No browser console errors or missing assets.
+[ ] Analytics/search verification are configured after domain and policy review.
+
+TROUBLESHOOTING
+---------------
+- Root 404: confirm index.html is at repository root and output directory is `.`.
+- Missing styles: confirm assets/css/style.css and all relative paths were uploaded.
+- Old content: confirm git push succeeded and latest Cloudflare deployment completed;
+  then hard-refresh the browser.
+- Domain issue: re-check Custom domains status and exact DNS records. Preserve
+  existing MX, SPF, DKIM and other mail-related records.
+
+OFFICIAL CLOUDFLARE REFERENCES
+------------------------------
+Static HTML: https://developers.cloudflare.com/pages/framework-guides/deploy-anything/
+Git integration: https://developers.cloudflare.com/pages/get-started/git-integration/
+Custom domains: https://developers.cloudflare.com/pages/configuration/custom-domains/
